@@ -18,7 +18,7 @@ return new class extends Migration
             $table->date('tanggal_dimulai');
             $table->date('tanggal_tenggat');
             $table->foreignId('id_penanggungjawab')->constrained('karyawans','id_karyawan')->onDelete('cascade')->onUpdate('cascade');
-            $table->decimal('progras')->default(0.0);
+            $table->decimal('progres')->default(0.0);
             $table->enum('status_progres',['Selesai','Belum','Sedang'])->default('Belum');
             // $table->status_progres('status')->default('Belum');
             $table->timestamps();
