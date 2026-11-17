@@ -12,7 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('kontributors', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_kontributor');
+            $table->foreignId('id_karyawan')->constrained('karyawans','id_karyawan')->onDelete(cascade)->onUpdate(cascade);
+            $table->foreignId('id_program_kerja')->constrained('program_kerjas','Id_program_kerja')->onDelete(cascade)->onUpdate(cascade);
             $table->timestamps();
         });
     }
