@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('akuns', function (Blueprint $table) {
             $table->id('id_akun');
-            $table->varchar('nama_lengkap', 255);
-            $table->varchar('email', 255);
-            $table->varchar('noHP', 15);
-            $table->bool('is_atasan')->default(0);
-            $table->varchar('password_akun', 255);
+            $table->string('nama_lengkap', 255);
+            $table->string('email', 255);
+            $table->string('noHP', 15);
+            $table->boolean('is_atasan')->default(0);
+            $table->string('password_akun', 255);
             $table->timestamps();
         });
     }

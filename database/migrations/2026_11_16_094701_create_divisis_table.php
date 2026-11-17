@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('divisis', function (Blueprint $table) {
             $table->id('id_divisi');
-            $table->varchar('nama_divisi', 255);
+            $table->string('nama_divisi', 255);
             $table->timestamps();
         });
     }

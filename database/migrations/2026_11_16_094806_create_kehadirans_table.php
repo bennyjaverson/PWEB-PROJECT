@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('kehadirans', function (Blueprint $table) {
             $table->id('id_kehadiran');
-            $table->foreignId('id_karyawan')->constrained('karyawans','id_karyawan')->onDelete(cascade)->onUpdate(cascade);
-            $table->timestamps('tanggal_kehadiran');
-            $table->enum('status_kehadiran',['Hadir','Sakit','Izin','Alpha']);
-            $table->status_kehadiran('status')->default('Alpha')->nullable();
+            $table->foreignId('id_karyawan')->constrained('karyawans','id_karyawan')->onDelete('cascade')->onUpdate('cascade');
+            $table->date('tanggal_kehadiran');
+            $table->enum('status_kehadiran',['Hadir','Sakit','Izin','Alpha'])->default('Alpha');
+            // $table->status_kehadiran('status')->default('Alpha')->nullable();
             $table->timestamps();
         });
     }
