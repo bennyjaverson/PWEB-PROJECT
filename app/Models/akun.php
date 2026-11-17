@@ -18,7 +18,7 @@ class akun extends Model
         return'password_akun';
     }
     
-    public function karyawans(): HaOne{
+    public function karyawans(): HasOne{
         return $this->hasOne(karyawan::class,'id_akun','id_akun');
     }
 
