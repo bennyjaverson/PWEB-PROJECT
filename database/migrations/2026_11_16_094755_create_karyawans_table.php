@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('karyawans', function (Blueprint $table) {
             $table->id('id_karyawan');
-            $table->foreignId('id_akun')->constrained('akuns','id_akun')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('id_akun')->unique()->constrained('akuns','id_akun')->onDelete('cascade')->onUpdate('cascade');
             $table->foreignId('id_divisi')->constrained('divisis','id_divisi')->onDelete('cascade')->OnUpdate('cascade');
             $table->string('NIK',18);
             $table->timestamps();
