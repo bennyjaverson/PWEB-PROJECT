@@ -2,11 +2,44 @@
 
 namespace App\Http\Controllers;
 
-use app\Models\akun;
-use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class LoginController extends Controller
 {
-    
+    public function index(){
+        return view('auth.login');
+    }
+
+    public function login(Request $request){
+        $credentials = $request->validate([
+            'email' => ['required','email'],'password' => ['required','string']
+        ]);
+
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+
+            $akun = Auth::user();
+
+            if($akun->is_atasan){
+                return redirect('/dashboard/atasan');
+            }
+
+            return redirect('/dashboard/karyawan');
+        }
+
+        return back()->withErorrs([
+            'email' => 'email atau password anda salah',
+        ]) -> onlyInput('email');
+    }
+
+    public function logout(Request $request){
+        Auth::logout();
+
+        $request->sesion()->invalidate();
+
+        $request->sesion()->regenerateToken();
+
+        return redictect('/login');
+    }
 }
