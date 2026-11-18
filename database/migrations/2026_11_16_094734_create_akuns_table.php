@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('akuns', function (Blueprint $table) {
             $table->id('id_akun');
             $table->string('nama_lengkap', 255);
-            $table->string('email', 255);
-            $table->string('noHP', 15);
+            $table->string('email', 255)->unique();
+            $table->string('noHP', 15)->unique();
             $table->boolean('is_atasan')->default(0);
             $table->string('password_akun', 255);
             $table->timestamps();

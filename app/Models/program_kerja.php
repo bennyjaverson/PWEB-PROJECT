@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use app\Enums\Status_progres;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
 
 class program_kerja extends Model
@@ -16,11 +19,11 @@ class program_kerja extends Model
 
     protected function casts(): array{
         return [
-            'Belum'=>'boolean','status_progres'=> status_progres::class
+            'status_progres'=> Status_progres::class
         ];
     }
 
-    protected function kontributors() : HasMany{
-        return $this->hasMany(konstributor::class,'id_program_kerja','id_program_kerja');
+    public function kontributors() : HasMany{
+        return $this->hasMany(Kontributor::class,'id_program_kerja','id_program_kerja');
     }
 }

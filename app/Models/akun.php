@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
-class akun extends Model
+class Akun extends Authenticatable
 {
     protected $primaryKey = 'id_akun';
     protected $fillable = ['nama_lengkap','email','noHP','is_atasan'];

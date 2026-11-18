@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Model;
 
 class karyawan extends Model
 {
-    protected $primary = 'id_karyawan';
+    protected $primaryKey = 'id_karyawan';
     protected $fillable = ['id_akun','id_divisi','NIK'];
 
     public function akuns() : BelongsTo{

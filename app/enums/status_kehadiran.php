@@ -1,6 +1,6 @@
 <?php
 
-namespace app\enums;
+namespace app\Enums;
 
 enum status_kehadiran: string{
     case HADIR = 'Hadir';
