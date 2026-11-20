@@ -26,4 +26,8 @@ class program_kerja extends Model
     public function kontributors() : HasMany{
         return $this->hasMany(Kontributor::class,'id_program_kerja','id_program_kerja');
     }
+
+    public function laporans() : HasMany{
+        return $this->hasMany(laporan::class,'id_program_kerja','id_program_kerja');
+    }
 }
