@@ -28,7 +28,7 @@ class LoginController extends Controller
             return redirect('/dashboard/karyawan');
         }
 
-        return back()->withErorrs([
+        return back()->withErrors([
             'email' => 'email atau password anda salah',
         ]) -> onlyInput('email');
     }
@@ -36,10 +36,10 @@ class LoginController extends Controller
     public function logout(Request $request){
         Auth::logout();
 
-        $request->sesion()->invalidate();
+        $request->session()->invalidate();
 
-        $request->sesion()->regenerateToken();
+        $request->session()->regenerateToken();
 
-        return redictect('/login');
+        return redirect('/login');
     }
 }
