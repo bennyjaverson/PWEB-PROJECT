@@ -7,7 +7,7 @@
 
     <title>Login - PWEB PROJECT</title>
 
-    <link rel="stylesheet" href="resources/css/login.css">
+    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
 </head>
 <body>
 
