@@ -1,66 +1,242 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PWEB-PROJECT
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Panduan menjalankan proyek Laravel 12 untuk anggota kelompok. Contoh ini memakai Windows, PowerShell, dan MySQL dari Laragon.
 
-## About Laravel
+## Persiapan
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Siapkan Git, PHP 8.2 atau lebih baru, Composer, dan MySQL. Buka terminal Laragon agar PHP dan Composer dikenali.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 1. Clone repository
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Buka terminal, lalu jalankan:
 
-## Learning Laravel
+```powershell
+cd C:\laragon\www
+git clone https://github.com/bennyjaverson/PWEB-PROJECT.git
+cd PWEB-PROJECT
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Kalau sudah clone, cukup buka terminal di folder `PWEB-PROJECT`. Semua perintah berikut dijalankan dari folder tersebut.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Jika memakai Visual Studio Code, buka folder proyek dengan `code .` atau lewat menu **File > Open Folder**.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 2. Buat file .env
 
-## Laravel Sponsors
+Salin template konfigurasi:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```powershell
+Copy-Item .env.example .env
+```
 
-### Premium Partners
+Lakukan hanya jika `.env` belum ada agar konfigurasi lokal tidak tertimpa. File ini berisi konfigurasi komputer masing-masing dan tidak ikut diunggah ke Git.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## 3. Install dependensi
 
-## Contributing
+```powershell
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+`composer install` memasang Laravel dan library PHP ke folder `vendor`, mengikuti versi di `composer.lock`.
 
-## Code of Conduct
+Tunggu sampai instalasi selesai. Folder `vendor` tidak ikut di Git, sehingga harus dipasang setelah clone.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Untuk halaman yang digunakan saat ini, **tidak perlu menjalankan `npm install` atau `npm run dev`**. Halaman login memuat CSS langsung dari `public/css/login.css`.
 
-## Security Vulnerabilities
+## 4. Generate application key
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```powershell
+php artisan key:generate
+```
 
-## License
+Perintah ini mengisi `APP_KEY` di `.env`. Cukup jalankan saat setup pertama jika `APP_KEY` masih kosong.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 5. Atur koneksi database dan jalankan migrasi
+
+Nyalakan MySQL di Laragon. Buka pengelola database dari Laragon, lalu buat database bernama `pweb_project`. Bisa juga menjalankan SQL berikut melalui pengelola database:
+
+```sql
+CREATE DATABASE pweb_project;
+```
+
+Buka `.env` dan atur bagian database seperti berikut:
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=pweb_project
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Template `.env.example` memakai SQLite. Ubah `DB_CONNECTION` menjadi `mysql` dan hapus tanda `#` di depan baris pengaturan MySQL agar aktif. Sesuaikan nama database, port, username, dan password dengan komputer masing-masing. Contoh di atas memakai akun `root` tanpa password.
+
+Atur juga alamat aplikasi di `.env`:
+
+```dotenv
+APP_URL=http://127.0.0.1:8000
+```
+
+Simpan `.env`, lalu jalankan:
+
+```powershell
+php artisan config:clear
+php artisan migrate
+```
+
+`migrate` membuat tabel yang diperlukan aplikasi. Database harus sudah dibuat sebelum menjalankan perintah ini.
+
+## 6. Jalankan aplikasi
+
+Jalankan di terminal:
+
+```powershell
+php artisan serve
+```
+
+Biarkan terminal tetap berjalan. Buka **http://127.0.0.1:8000** di browser. Halaman awal mengarahkan ke halaman login.
+
+Untuk menghentikan aplikasi, tekan `Ctrl+C` di terminal.
+
+## 7. Pull, ubah atau tambah fitur, lalu push
+
+Kerjakan dan push perubahan ke branch masing-masing:
+
+| Branch | Perintah pindah branch |
+| --- | --- |
+| `nonamek` | `git switch nonamek` |
+| `goxic` | `git switch goxic` |
+| `gyukiii` | `git switch gyukiii` |
+| `main` | `endru push di main aajaa` |
+
+Contoh di bawah memakai branch `nonamek`. Ganti `nonamek` dengan `goxic` atau `gyukiii` sesuai branch kamu. Push fitur ke branch masing-masing, bukan langsung ke `main` `kecuali endru`.
+
+### A. Sebelum mulai: pilih branch dan ambil kode terbaru
+
+Pastikan pekerjaan sebelumnya sudah di-commit sebelum pindah branch. Semua perintah dijalankan dari terminal di folder proyek.
+
+Contoh untuk pemilik branch `nonamek`:
+
+```powershell
+git fetch origin
+git switch nonamek
+git pull --no-rebase origin nonamek
+git merge origin/main
+```
+
+Artinya:
+
+1. `git fetch origin`: cek perubahan terbaru di GitHub.
+2. `git switch nonamek`: pindah ke branch sendiri.
+3. `git pull --no-rebase origin nonamek`: ambil kode terbaru dari branch sendiri.
+4. `git merge origin/main`: masukkan kode terbaru dari `main` ke branch sendiri.
+
+Kalau branch kamu `goxic` atau `gyukiii`, ganti setiap tulisan `nonamek` dengan nama branch kamu. Tulisan `origin/main` tetap sama.
+
+Jika `git switch nonamek` gagal karena branch belum ada di komputer, jalankan `git switch --track origin/nonamek`, lalu lanjutkan perintah pull dan merge di atas.
+
+**Khusus Endru yang bekerja di `main`:** gunakan langkah berikut sebagai pengganti contoh di atas:
+
+```powershell
+git switch main
+git pull --no-rebase origin main
+```
+
+### B. Kerjakan fitur
+
+Ubah atau tambahkan kode sesuai tugas. Jalankan aplikasi:
+
+```powershell
+php artisan serve
+```
+
+Buka aplikasi di browser dan coba fitur yang kamu kerjakan. Pastikan hasilnya sudah sesuai sebelum dikirim ke GitHub.
+
+Kalau ada migration baru dari kelompok, jalankan `php artisan migrate`. Kalau dependensi PHP berubah, jalankan `composer install`.
+
+### C. Simpan pekerjaan ke Git (commit)
+
+Cek dulu file yang berubah:
+
+```powershell
+git status
+```
+
+Pastikan daftar file tersebut memang perubahan yang ingin kamu kirim. Lalu jalankan:
+
+```powershell
+git add .
+git commit -m "Tambah fitur laporan karyawan"
+```
+
+- `git add .`: pilih semua perubahan dalam folder proyek untuk disimpan.
+- `git commit`: simpan perubahan tersebut di Git pada komputer kamu.
+
+Ganti pesan di dalam tanda kutip sesuai pekerjaanmu, misalnya `Perbaiki validasi login`. Jika hanya ingin memilih satu file, gunakan `git add nama-file` sebagai pengganti `git add .`.
+
+File `.env`, `vendor`, dan `node_modules` sudah masuk `.gitignore`, jadi normalnya tidak ikut ditambahkan.
+
+### D. Kirim pekerjaan ke GitHub (push)
+
+Pastikan masih di branch sendiri dengan `git branch --show-current`. Setelah commit, pilih **satu contoh** sesuai branch kamu:
+
+**Untuk `nonamek`:**
+
+```powershell
+git pull --no-rebase origin nonamek
+git push -u origin nonamek
+```
+
+**Untuk `goxic`:**
+
+```powershell
+git pull --no-rebase origin goxic
+git push -u origin goxic
+```
+
+**Untuk `gyukiii`:**
+
+```powershell
+git pull --no-rebase origin gyukiii
+git push -u origin gyukiii
+```
+
+**Khusus Endru di `main`:**
+
+```powershell
+git pull --no-rebase origin main
+git push -u origin main
+```
+
+Pull dulu agar perubahan terbaru dari branch tersebut masuk ke komputer, kemudian push untuk mengirim pekerjaanmu. Kalau muncul konflik, selesaikan lewat panduan di bawah sebelum push.
+
+Setelah berhasil, buka GitHub dan pilih branch kamu untuk melihat hasilnya.
+
+### E. Minta fitur digabungkan ke main
+
+Untuk `nonamek`, `goxic`, dan `gyukiii`, push ke branch sendiri belum membuat fitur masuk ke `main`.
+
+1. Buka repository di GitHub.
+2. Pilih menu **Pull requests**, lalu **New pull request**.
+3. Pilih `main` pada **base** (tujuan).
+4. Pilih branch kamu pada **compare** (asal perubahan).
+5. Klik **Create pull request**, lalu tulis fitur yang dikerjakan dan cara mencobanya.
+6. Minta Endru mengecek dan menggabungkan perubahan ke `main`.
+
+Setelah digabungkan, anggota lain bisa mengambil fitur terbaru dengan mengulangi langkah A sebelum mengerjakan tugas berikutnya.
+
+### Kalau muncul konflik
+
+Konflik berarti Git menemukan perubahan yang perlu dipilih atau digabungkan secara manual. Jangan lanjut push dulu.
+
+1. Jalankan `git status` untuk melihat file yang konflik.
+2. Buka file tersebut di VS Code. Cari bagian bertanda `<<<<<<<`, `=======`, dan `>>>>>>>`.
+3. Diskusikan dengan teman yang mengubah bagian itu, lalu simpan kode yang disepakati dan hapus tanda konfliknya.
+4. Setelah semua konflik selesai, jalankan:
+
+```powershell
+git add .
+git commit -m "Selesaikan konflik perubahan kelompok"
+```
+
+Coba aplikasi lagi, lalu lanjutkan push sesuai branch kamu pada langkah D. Kalau belum yakin bagian mana yang harus dipakai, minta bantuan kelompok sebelum menghapus kode.
