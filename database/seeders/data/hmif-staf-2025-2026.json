@@ -1,0 +1,195 @@
+{
+    "sumber":  "https://hmifunej.id/staf",
+    "api":  "https://api-developer.hmifunej.id/api/getStaff?period=2025%2F2026\u0026role=",
+    "diambil_pada":  "2026-11-26",
+    "kabinet":  "Astrafera",
+    "periode":  "2025/2026",
+    "keterangan":  "Nama, divisi dan jabatan dari situs HMIF. Email, password, nomor telepon dan NIK pada seeder hanya untuk demo lokal, bukan data resmi pengurus.",
+    "staf":  [
+                 {
+                     "nama":  "Zakha Aditya Hadiansyah",
+                     "divisi":  "Badan Pengurus Inti",
+                     "jabatan":  "Ketua Umum"
+                 },
+                 {
+                     "nama":  "Natasya Fifa Cahyanisa",
+                     "divisi":  "Badan Pengurus Inti",
+                     "jabatan":  "Wakil Ketua Umum"
+                 },
+                 {
+                     "nama":  "Intan Purnama Putri Hidayah",
+                     "divisi":  "Badan Pengurus Inti",
+                     "jabatan":  "Sekretaris"
+                 },
+                 {
+                     "nama":  "Nayla Alya Namira",
+                     "divisi":  "Badan Pengurus Inti",
+                     "jabatan":  "Bendahara"
+                 },
+                 {
+                     "nama":  "Sulis Gertrudis Ramos",
+                     "divisi":  "Pengembangan Sumber Daya Mahasiswa",
+                     "jabatan":  "Kepala Divisi"
+                 },
+                 {
+                     "nama":  "Rizky Puspita Indraswari",
+                     "divisi":  "Pengembangan Sumber Daya Mahasiswa",
+                     "jabatan":  "Staff Divisi"
+                 },
+                 {
+                     "nama":  "Tristan Tsurayyaa Mumtaaz",
+                     "divisi":  "Pengembangan Sumber Daya Mahasiswa",
+                     "jabatan":  "Staff Divisi"
+                 },
+                 {
+                     "nama":  "Nada Maylafaizah Adhim",
+                     "divisi":  "Pengembangan Sumber Daya Mahasiswa",
+                     "jabatan":  "Staff Divisi"
+                 },
+                 {
+                     "nama":  "Rayhanuun Aura Chantiqa",
+                     "divisi":  "Pengembangan Sumber Daya Mahasiswa",
+                     "jabatan":  "Staff Divisi"
+                 },
+                 {
+                     "nama":  "Muhammad Fawwaz Aydin",
+                     "divisi":  "Hubungan Masyarakat",
+                     "jabatan":  "Kepala Divisi"
+                 },
+                 {
+                     "nama":  "Muhamad Rohmad Hidayat",
+                     "divisi":  "Hubungan Masyarakat",
+                     "jabatan":  "Kepala Sub Divisi"
+                 },
+                 {
+                     "nama":  "Atha Rifyan Adyfy",
+                     "divisi":  "Hubungan Masyarakat",
+                     "jabatan":  "Staff Sub Divisi"
+                 },
+                 {
+                     "nama":  "Youhana Aulia Zahwa",
+                     "divisi":  "Hubungan Masyarakat",
+                     "jabatan":  "Staff Sub Divisi"
+                 },
+                 {
+                     "nama":  "Fakhrian Iqbal Zulkarnain",
+                     "divisi":  "Hubungan Masyarakat",
+                     "jabatan":  "Kepala Sub Divisi"
+                 },
+                 {
+                     "nama":  "Samuel Gurning",
+                     "divisi":  "Hubungan Masyarakat",
+                     "jabatan":  "Staff Sub Divisi"
+                 },
+                 {
+                     "nama":  "David Dwi Wahyudi",
+                     "divisi":  "Hubungan Masyarakat",
+                     "jabatan":  "Staff Sub Divisi"
+                 },
+                 {
+                     "nama":  "Qurrotu Aini",
+                     "divisi":  "Penelitian dan Pengembangan",
+                     "jabatan":  "Kepala Divisi"
+                 },
+                 {
+                     "nama":  "Yuri Wicaksono",
+                     "divisi":  "Penelitian dan Pengembangan",
+                     "jabatan":  "Staff Divisi"
+                 },
+                 {
+                     "nama":  "Raditya Fahrizal Diandra",
+                     "divisi":  "Penelitian dan Pengembangan",
+                     "jabatan":  "Staff Divisi"
+                 },
+                 {
+                     "nama":  "Sefia Maharani",
+                     "divisi":  "Penelitian dan Pengembangan",
+                     "jabatan":  "Staff Divisi"
+                 },
+                 {
+                     "nama":  "Abin Mohammad Syafrial",
+                     "divisi":  "Penelitian dan Pengembangan",
+                     "jabatan":  "Staff Divisi"
+                 },
+                 {
+                     "nama":  "Augesta Yardha Husna",
+                     "divisi":  "Penelitian dan Pengembangan",
+                     "jabatan":  "Staff Divisi"
+                 },
+                 {
+                     "nama":  "Hayden Putra Pradana Mulyadi",
+                     "divisi":  "Penelitian dan Pengembangan",
+                     "jabatan":  "Staff Divisi"
+                 },
+                 {
+                     "nama":  "Fakhri Arrafi",
+                     "divisi":  "Media dan Teknologi",
+                     "jabatan":  "Kepala Divisi"
+                 },
+                 {
+                     "nama":  "Putri Wulan Eka Dini Julianti",
+                     "divisi":  "Media dan Teknologi",
+                     "jabatan":  "Kepala Sub Divisi"
+                 },
+                 {
+                     "nama":  "Habibah Zulfatus Sa\u0027ada",
+                     "divisi":  "Media dan Teknologi",
+                     "jabatan":  "Staff Sub Divisi"
+                 },
+                 {
+                     "nama":  "Thomas Bedha Rosario Supriyadi",
+                     "divisi":  "Media dan Teknologi",
+                     "jabatan":  "Staff Sub Divisi"
+                 },
+                 {
+                     "nama":  "Achmad Kavin Rabbani",
+                     "divisi":  "Media dan Teknologi",
+                     "jabatan":  "Staff Sub Divisi"
+                 },
+                 {
+                     "nama":  "Reloudryan Rosdi Al Rasyid",
+                     "divisi":  "Media dan Teknologi",
+                     "jabatan":  "Staff Sub Divisi"
+                 },
+                 {
+                     "nama":  "Sefa Yoga Farhansani",
+                     "divisi":  "Media dan Teknologi",
+                     "jabatan":  "Kepala Sub Divisi"
+                 },
+                 {
+                     "nama":  "Dava Julian Eka Putra",
+                     "divisi":  "Media dan Teknologi",
+                     "jabatan":  "Staff Sub Divisi"
+                 },
+                 {
+                     "nama":  "Najwan Azhim Muntazhar Anas",
+                     "divisi":  "Media dan Teknologi",
+                     "jabatan":  "Staff Sub Divisi"
+                 },
+                 {
+                     "nama":  "Vellysia Reva Nazharina",
+                     "divisi":  "Kewirausahaan",
+                     "jabatan":  "Kepala Divisi"
+                 },
+                 {
+                     "nama":  "Wilma Abbiyah",
+                     "divisi":  "Kewirausahaan",
+                     "jabatan":  "Staff Divisi"
+                 },
+                 {
+                     "nama":  "Keisya Nafia Afza",
+                     "divisi":  "Kewirausahaan",
+                     "jabatan":  "Staff Divisi"
+                 },
+                 {
+                     "nama":  "Mohamad Febri Pratama",
+                     "divisi":  "Kewirausahaan",
+                     "jabatan":  "Staff Divisi"
+                 },
+                 {
+                     "nama":  "Altha Lingga Leksono",
+                     "divisi":  "Kewirausahaan",
+                     "jabatan":  "Staff Divisi"
+                 }
+             ]
+}
