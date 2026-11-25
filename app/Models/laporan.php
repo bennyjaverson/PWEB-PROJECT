@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class laporan extends Model
 {
-    protected $table = 'laporan';
+    protected $table = 'laporans';
     protected $primaryKey = 'id_laporan';
     protected $fillable = ['tanggal_progres','id_program_kerja','progres_by'];
 

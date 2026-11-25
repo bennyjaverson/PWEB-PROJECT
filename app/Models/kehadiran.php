@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use app\Enums\Status_kehadiran;
+use App\Enums\status_kehadiran;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
 
@@ -18,7 +18,7 @@ class kehadiran extends Model
     
     protected function casts(): array{
         return [
-            'status_kehadiran'=> Status_kehadiran::class
+            'status_kehadiran'=> status_kehadiran::class
         ];
     }
 }

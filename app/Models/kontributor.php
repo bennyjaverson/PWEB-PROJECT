@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class kontributor extends Model
 {
-    protected $primary ='id_kontributor';
+    protected $primaryKey ='id_kontributor';
     protected $fillable = ['id_karyawan','id_program_kerja'];
 
     public function karyawans(): BelongsTo{
