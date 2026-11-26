@@ -1,5 +1,5 @@
 <aside class="sidebar">
-    <h2>PWEB PROJECT</h2>
+    <h2>POKER</h2>
 
     <nav>
         <a href="#">Dashboard</a>
