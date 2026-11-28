@@ -22,7 +22,7 @@ class LoginController extends Controller
             $akun = Auth::user();
 
             if($akun->is_atasan){
-                return redirect('/dashboard/atasan');
+                return redirect()->route('dashboard.atasan');
             }
 
             return redirect('/dashboard/karyawan');
