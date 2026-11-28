@@ -82,11 +82,12 @@ class KehadiranController extends Controller
             ->orderBy('tanggal_kehadiran', 'desc')
             ->get();
 
-        $total = $kehadirans->count();
-        $hadir = $kehadirans->where('status_kehadiran', 'Hadir')->count();
-        $sakit = $kehadirans->where('status_kehadiran', 'Sakit')->count();
-        $izin = $kehadirans->where('status_kehadiran', 'Izin')->count();
-        $alpha = $kehadirans->where('status_kehadiran', 'Alpha')->count();
+        $total = kehadiran::count();
+
+        $hadir = kehadiran::where('status_kehadiran', 'Hadir')->count();
+        $sakit = kehadiran::where('status_kehadiran', 'Sakit')->count();
+        $izin = kehadiran::where('status_kehadiran', 'Izin')->count();
+        $alpha = kehadiran::where('status_kehadiran', 'Alpha')->count();
 
         return view('kehadiran.kelola', compact(
             'kehadirans',
