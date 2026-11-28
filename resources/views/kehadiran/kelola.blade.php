@@ -1,3 +1,11 @@
-<div>
-    <!-- An unexamined life is not worth living. - Socrates -->
-</div>
+
+@extends('layouts.dashboard')
+
+@section('title', 'Kelola Kehadiran')
+
+@section('content')
+    <div class="container-fluid">
+        <h4>Kelola Kehadiran</h4>
+    </div>
+@endsection
+
