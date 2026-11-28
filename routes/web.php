@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\KehadiranController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 
@@ -19,3 +20,6 @@ Route::get('/dashboard/atasan', function () {
 Route::get('/dashboard/karyawan', function () {
     return 'Dashboard Karyawan';
 });
+
+Route::get('/kehadiran', [KehadiranController::class, 'index'])
+    ->name('kehadiran.index');
