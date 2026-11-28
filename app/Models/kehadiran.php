@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\enums\status_kehadiran;
+use App\Enums\status_kehadiran;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -22,6 +22,14 @@ class kehadiran extends Model
         'status_kehadiran' => 'Alpha',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'tanggal_kehadiran' => 'date',
+            'status_kehadiran' => status_kehadiran::class,
+        ];
+    }
+
     public function karyawans(): BelongsTo
     {
         return $this->belongsTo(
@@ -29,13 +37,5 @@ class kehadiran extends Model
             'id_karyawan',
             'id_karyawan'
         );
-    }
-
-    protected function casts(): array
-    {
-        return [
-            'tanggal_kehadiran' => 'date',
-            'status_kehadiran' => status_kehadiran::class,
-        ];
     }
 }

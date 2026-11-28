@@ -1,6 +1,6 @@
 <?php
 
-namespace app\Models;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,6 +17,7 @@ class kontributor extends Model
         'id_program_kerja',
     ];
 
+    // Relasi ke Karyawan
     public function karyawans(): BelongsTo
     {
         return $this->belongsTo(
@@ -26,6 +27,7 @@ class kontributor extends Model
         );
     }
 
+    // Relasi ke Program Kerja
     public function program_kerjas(): BelongsTo
     {
         return $this->belongsTo(
@@ -35,6 +37,7 @@ class kontributor extends Model
         );
     }
 
+    // Relasi ke Laporan
     public function laporans(): HasMany
     {
         return $this->hasMany(
