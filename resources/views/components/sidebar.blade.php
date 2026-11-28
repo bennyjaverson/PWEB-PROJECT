@@ -44,9 +44,9 @@
                 Divisi
             </a>
 
-            <a href="#"
-               class="nav-link text-white">
-                Kelola Kehadiran
+            <a href="{{ route('kehadiran.kelola') }}"
+            class="nav-link text-white">
+            Kelola Kehadiran
             </a>
 
         @else

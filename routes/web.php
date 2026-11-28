@@ -25,5 +25,20 @@ Route::get('/dashboard/karyawan', function () {
     return 'Dashboard Karyawan';
 });
 
-Route::get('/kehadiran', [KehadiranController::class, 'index'])
-    ->name('kehadiran.index');
+    // Kehadiran Karyawan
+    Route::get('/kehadiran', [KehadiranController::class, 'index'])
+        ->name('kehadiran.index');
+
+    Route::post('/kehadiran', [KehadiranController::class, 'store'])
+        ->name('kehadiran.store');
+
+    // Kehadiran Atasan
+    Route::get('/kelola-kehadiran', [KehadiranController::class, 'kelola'])
+        ->name('kehadiran.kelola');
+
+    Route::patch('/kelola-kehadiran/{id}', [KehadiranController::class, 'update'])
+        ->name('kehadiran.update');
+
+    Route::get('/dashboard/karyawan', function () {
+        return 'Dashboard Karyawan';
+});
