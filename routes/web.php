@@ -26,6 +26,14 @@ Route::get('/dashboard/karyawan', [DashboardController::class, 'karyawan'])
     ->middleware('auth')
     ->name('dashboard.karyawan');
 
-Route::get('/program-kerja/katalog', [ProgramKerjaController::class, 'katalog'])
+Route::get('/program_kerja/katalog', [ProgramKerjaController::class, 'katalog'])
     ->middleware('auth')
     ->name('program_kerja.katalog');
+
+Route::get('/program_kerja/tambah', [ProgramKerjaController::class, 'tambah'])
+    ->middleware('auth')
+    ->name('program_kerja.tambah');
+
+Route::post('/program_kerja', [ProgramKerjaController::class, 'simpan'])
+    ->middleware('auth')
+    ->name('program_kerja.simpan');
