@@ -5,7 +5,7 @@
 | No. | Nama anggota | Tanggung jawab |
 |---|---|---|
 | 1 | Veda | Mengembangkan modul divisi dan karyawan yang mencakup penambahan, penampilan, perubahan, dan penghapusan data, serta pengaturan hubungan karyawan dengan divisinya. |
-| 2 | Andrew | Mengembangkan modul pengelolaan akun pengguna, menyusun struktur dan relasi database, serta membuat dashboard untuk menampilkan ringkasan informasi aplikasi. |
+| 2 | Andrew | Mengembangkan modul pengelolaan akun pengguna, menyusun struktur dan relasi database melalui migration, menyiapkan data awal melalui seeder, serta membuat dashboard pimpinan dan karyawan sesuai hak akses masing-masing. |
 | 3 | Galih | Mengembangkan modul kehadiran untuk mencatat dan menampilkan data kehadiran, serta modul kontributor untuk mengelola keterlibatan karyawan dalam program kerja. |
 | 4 | Benny | Mengembangkan modul program kerja yang mencakup penambahan, penampilan, perubahan, dan penghapusan data program kerja, serta pencatatan dan penampilan laporan progres program kerja. |
 
