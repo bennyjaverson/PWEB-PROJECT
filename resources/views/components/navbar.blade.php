@@ -1,5 +1,5 @@
 
-<nav class="navbar navbar-expand-lg bg-white shadow-sm px-4 py-3">
+<nav class="navbar navbar-expand-xxl shadow-sm px-4 py-3">
     <div class="container-fluid">
 
         <span class="navbar-brand fw-bold">
@@ -28,16 +28,11 @@
 
                 <ul class="dropdown-menu dropdown-menu-end">
                     <li>
-                        <button
-                            class="dropdown-item text-danger"
-                            type="submit"
-                        >
-                            Profile
-                        </button>
+                        <a class="dropdown-item" href="#">Profile</a>
+                    </li>
+                    <li>
                         <form action="{{ route('logout') }}" method="POST">
-                            @csrf
-
-                            
+                            @csrf        
                             <button
                             class="dropdown-item text-danger"
                             type="submit"

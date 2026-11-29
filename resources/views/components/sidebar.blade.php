@@ -10,12 +10,12 @@
     </nav>
 </aside> --}}
 
-<aside class="bg-dark text-white position-fixed top-0 start-0 vh-100 p-3"
+<aside class="sidebar-custom text-white position-fixed top-0 start-0 vh-100 p-3"
        style="width: 250px;">
 
-    <h4 class="fw-bold mb-4">PWEB PROJECT</h4>
+    <h2 class="fw-bold mb-4">POKER</h2>
 
-    <div class="nav flex-column gap-2">
+    <div class="nav flex-column">
 
         {{-- Menu yang dimiliki semua role --}}
         @if(auth()->user()->is_atasan)

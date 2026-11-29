@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id('id_laporan');
             $table->date('tanggal_progres');
             $table->foreignId('id_program_kerja')->constrained('program_kerjas','id_program_kerja');
-            $table->foreignId('progres_by')->constrained('karyawan','id_karyawan')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('progres_by')->constrained('kontributors','id_kontributor')->onDelete('cascade')->onUpdate('cascade');
             $table->timestamps();
         });
     }
