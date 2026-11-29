@@ -1,0 +1,169 @@
+.program-kerja-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 24px;
+}
+
+.program-kerja-header h1 {
+    margin: 0 0 8px;
+}
+
+.program-kerja-header p {
+    margin: 0;
+}
+
+.program-kerja-aksi {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.program-kerja-jumlah,
+
+.tombol-tambah-program-kerja {
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid black;
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.program-kerja-list {
+    display: grid;
+    gap: 16px;
+}
+
+.program-kerja-card {
+    padding: 20px;
+    border: 1px solid black;
+}
+
+.program-kerja-card-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: start;
+}
+
+.program-kerja-card h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.status-progres {
+    padding: 6px 10px;
+    border: 1px solid black;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.program-kerja-deskripsi {
+    margin: 14px 0;
+    line-height: 1.5;
+}
+
+.program-kerja-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    margin: 0;
+}
+
+.program-kerja-info dt {
+    margin-bottom: 4px;
+    font-size: 13px;
+}
+
+.program-kerja-info dd {
+    margin: 0;
+    font-weight: bold;
+}
+
+.program-kerja-progres {
+    margin-top: 20px;
+}
+
+.program-kerja-progres-teks {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.program-kerja-progress-bar {
+    height: 10px;
+    overflow: hidden;
+    border: 1px solid black;
+}
+
+.program-kerja-progress-bar span {
+    display: block;
+    height: 100%;
+    background: black;
+}
+
+.program-kerja-kosong {
+    margin: 0;
+    padding: 20px;
+    border: 1px solid black;
+}
+
+.form-program-kerja {
+    max-width: 700px;
+}
+
+.form-grup {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.form-grup input,
+.form-grup textarea,
+.form-grup select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid black;
+    font: inherit;
+}
+
+.form-dua-kolom {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-aksi {
+    display: flex;
+    gap: 12px;
+}
+
+.form-aksi button,
+.tombol-batal {
+    padding: 10px 16px;
+    border: 1px solid black;
+    color: black;
+    background: white;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pesan-error {
+    margin: 0;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .program-kerja-header,
+    .program-kerja-card-header {
+        flex-direction: column;
+    }
+
+    .program-kerja-info {
+        grid-template-columns: 1fr;
+    }
+}
