@@ -1,4 +1,5 @@
 ﻿@auth
+{{-- <link rel="stylesheet" href="{{ asset('css/sidebar.css') }}"> --}}
 <aside class="sidebar_container" aria-label="Sidebar sistem monitoring">
     <div class="sidebar_top">
         <header class="brand_header">
@@ -15,10 +16,6 @@
                     @endif
                 </li>
 
-                @if (auth()->user()->is_atasan)
-                    <li><span class="nav_link" aria-disabled="true">Kelola Program Kerja</span></li>
-                @endif
-
                 <li><a class="nav_link" href="{{ route('program_kerja.katalog') }}" aria-current="page">Katalog Program Kerja</a></li>
 
                 @if (!auth()->user()->is_atasan)
@@ -28,9 +25,9 @@
                 <li><span class="nav_link" aria-disabled="true">Presensi</span></li>
 
                 @if (auth()->user()->is_atasan)
-                    <li><span class="nav_link" aria-disabled="true">Akun dan Anggota</span></li>
-                    <li><span class="nav_link" aria-disabled="true">Divisi</span></li>
-                    <li><span class="nav_link" aria-disabled="true">Laporan dan Rekapitulasi</span></li>
+                    <li><span class="nav_link" aria-current="page">Akun dan Anggota</span></li>
+                    <li><span class="nav_link" aria-current="page">Divisi</span></li>
+                    <li><span class="nav_link" aria-current="page">Laporan dan Rekapitulasi</span></li>
                 @endif
             </ul>
         </nav>
