@@ -1,5 +1,14 @@
 # PWEB-PROJECT
 
+## Pembagian tugas
+
+| No. | Nama anggota | Tanggung jawab |
+|---|---|---|
+| 1 | Veda | Mengembangkan modul divisi dan karyawan yang mencakup penambahan, penampilan, perubahan, dan penghapusan data, serta pengaturan hubungan karyawan dengan divisinya. |
+| 2 | Andrew | Mengembangkan modul pengelolaan akun pengguna, menyusun struktur dan relasi database, serta membuat dashboard untuk menampilkan ringkasan informasi aplikasi. |
+| 3 | Galih | Mengembangkan modul kehadiran untuk mencatat dan menampilkan data kehadiran, serta modul kontributor untuk mengelola keterlibatan karyawan dalam program kerja. |
+| 4 | Benny | Mengembangkan modul program kerja yang mencakup penambahan, penampilan, perubahan, dan penghapusan data program kerja, serta pencatatan dan penampilan laporan progres program kerja. |
+
 Panduan menjalankan proyek Laravel 12 untuk anggota kelompok. Contoh ini memakai Windows, PowerShell, dan MySQL dari Laragon.
 
 ## Persiapan
