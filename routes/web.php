@@ -20,6 +20,5 @@ Route::post('/logout', [LoginController::class, 'logout'])
 Route::get('/dashboard/atasan',[DashboardController::class,'atasan'])
     ->name('dashboard.atasan');
 
-Route::get('/dashboard/karyawan', function () {
-    return 'Dashboard Karyawan';
-});
+Route::get('/dashboard/karyawan', [DashboardController::class, 'karyawan'])
+    ->name('dashboard.karyawan');
