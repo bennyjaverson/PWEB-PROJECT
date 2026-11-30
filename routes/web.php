@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProgramKerjaController;
+use App\Http\Controllers\LaporanController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -45,3 +46,19 @@ Route::get('/program_kerja/{programKerja}/ubah', [ProgramKerjaController::class,
 Route::put('/program_kerja/{programKerja}', [ProgramKerjaController::class, 'perbarui'])
     ->middleware('auth')
     ->name('program_kerja.perbarui');
+
+Route::get('/laporan_report/laporan_report', [LaporanController::class, 'katalog'])
+    ->middleware('auth')
+    ->name('laporan_report.laporan_report');
+
+Route::get('/laporan/tambah', [LaporanController::class, 'tambah'])
+    ->middleware('auth')
+    ->name('laporan.tambah');
+
+Route::post('/laporan', [LaporanController::class, 'simpan'])
+    ->middleware('auth')
+    ->name('laporan.simpan');
+
+Route::get('/laporan/{laporan}', [LaporanController::class, 'detail'])
+    ->middleware('auth')
+    ->name('laporan.show');
