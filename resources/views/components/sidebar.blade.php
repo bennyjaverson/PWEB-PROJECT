@@ -34,7 +34,7 @@
         {{-- Menu khusus Atasan --}}
         @if(auth()->user()->is_atasan)
 
-            <a href="#"
+            <a href="{{ route('karyawan.index') }}"
                class="nav-link text-white">
                 Data Karyawan
             </a>

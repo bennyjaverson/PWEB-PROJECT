@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MenuDataKaryawan;
+use App\Http\Controllers\ProfileController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -30,19 +32,19 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('atasan')->group(function () {
 
-        Route::get('/karyawan', [KaryawanController::class, 'index'])
+        Route::get('/karyawan', [MenuDataKaryawan::class, 'index'])
             ->name('karyawan.index');
 
-        Route::get('/karyawan/create', [KaryawanController::class, 'create'])
+        Route::get('/karyawan/create', [MenuDataKaryawan::class, 'create'])
             ->name('karyawan.create');
 
-        Route::post('/karyawan', [KaryawanController::class, 'store'])
+        Route::post('/karyawan', [MenuDataKaryawan::class, 'store'])
             ->name('karyawan.store');
 
-        Route::get('/karyawan/{id}/edit', [KaryawanController::class, 'edit'])
+        Route::get('/karyawan/{id}/edit', [MenuDataKaryawan::class, 'edit'])
             ->name('karyawan.edit');
 
-        Route::put('/karyawan/{id}', [KaryawanController::class, 'update'])
+        Route::put('/karyawan/{id}', [MenuDataKaryawan::class, 'update'])
             ->name('karyawan.update');
     });
 });

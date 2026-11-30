@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 class MenuDataKaryawan extends Controller
 {
     public function index(){
-        $akuns = akun::with('karyawan.divisis')->orderBy('nama_lengkap')->paginate(10);
+        $akuns = akun::with('karyawans.divisis')->orderBy('nama_lengkap')->paginate(10);
         return view('karyawan.index', compact('akuns'));
     }
 
@@ -19,7 +19,7 @@ class MenuDataKaryawan extends Controller
     {
         $divisis = divisi::orderBy('nama_divisi')->get();
 
-        return view('karyawan.create', compact('divisis'));
+        return view('karyawan.tambah', compact('divisis'));
     }
 
     public function store(Request $request)
@@ -59,4 +59,79 @@ class MenuDataKaryawan extends Controller
             ->route('karyawan.index')
             ->with('success', 'Data akun berhasil ditambahkan.');
     }
+
+    public function edit($id)
+{
+    $akun = akun::with('karyawans.divisis')
+        ->findOrFail($id);
+
+    $divisis = divisi::orderBy('nama_divisi')->get();
+
+    return view('karyawan.edit', compact('akun', 'divisis'));
+}
+
+public function update(Request $request, $id)
+{
+    $akun = akun::with('karyawans')->findOrFail($id);
+
+    $validated = $request->validate([
+        'nama_lengkap' => ['required', 'string', 'max:255'],
+        'email' => [
+            'required',
+            'email',
+            Rule::unique('akuns', 'email')->ignore($akun->id_akun, 'id_akun'),
+        ],
+        'noHP' => [
+            'required',
+            'string',
+            'max:15',
+            Rule::unique('akuns', 'noHP')->ignore($akun->id_akun, 'id_akun'),
+        ],
+        'password' => ['nullable', 'string', 'min:8', 'confirmed'],
+    ]);
+
+    if (!$akun->is_atasan) {
+        if (!$akun->karyawans) {
+            abort(404, 'Data karyawan tidak ditemukan.');
+        }
+
+        $validatedKaryawan = $request->validate([
+            'NIK' => [
+                'required',
+                'string',
+                'max:18',
+                Rule::unique('karyawans', 'NIK')->ignore(
+                    $akun->karyawans->id_karyawan,
+                    'id_karyawan'
+                ),
+            ],
+            'id_divisi' => ['required', 'exists:divisis,id_divisi'],
+        ]);
+
+        $validated = array_merge($validated, $validatedKaryawan);
+    }
+
+    DB::transaction(function () use ($akun, $validated) {
+        $akun->nama_lengkap = $validated['nama_lengkap'];
+        $akun->email = $validated['email'];
+        $akun->noHP = $validated['noHP'];
+
+        if (!empty($validated['password'])) {
+            $akun->password_akun = $validated['password'];
+        }
+
+        $akun->save();
+
+        if (!$akun->is_atasan) {
+            $akun->karyawans()->update([
+                'NIK' => $validated['NIK'],
+                'id_divisi' => $validated['id_divisi'],
+            ]);
+        }
+    });
+
+    return redirect()
+        ->route('karyawan.index')
+        ->with('success', 'Data akun berhasil diperbarui.');
+}
 }
