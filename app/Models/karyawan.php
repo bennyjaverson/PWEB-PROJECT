@@ -11,6 +11,11 @@ class karyawan extends Model
     protected $primaryKey = 'id_karyawan';
     protected $fillable = ['id_akun','id_divisi','NIK'];
 
+    public static function pilihanProgramKerja()
+    {
+        return static::with('akuns')->whereHas('akuns')->get();
+    }
+
     public function akuns() : BelongsTo{
         return $this->belongsTo(akun::class,'id_akun','id_akun');
     }

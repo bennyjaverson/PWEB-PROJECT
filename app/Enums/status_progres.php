@@ -1,6 +1,6 @@
 <?php
 
-namespace app\Enums;
+namespace App\Enums;
 
 enum status_progres: string{
     case SELESAI = 'Selesai';

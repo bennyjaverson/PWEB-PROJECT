@@ -5,6 +5,8 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MenuDataKaryawan;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProgramKerjaController;
+use App\Http\Controllers\LaporanController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -30,6 +32,22 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'index'])
         ->name('profile.index');
 
+    Route::get('/program_kerja/katalog', [ProgramKerjaController::class, 'katalog'])
+        ->name('program_kerja.katalog');
+
+    Route::get('/laporan', [LaporanController::class, 'katalog'])
+        ->name('laporan.index');
+
+    Route::get('/laporan/tambah', [LaporanController::class, 'tambah'])
+        ->name('laporan.tambah');
+
+    Route::post('/laporan', [LaporanController::class, 'simpan'])
+        ->name('laporan.simpan');
+
+    Route::get('/laporan/{laporan}', [LaporanController::class, 'detail'])
+        ->whereNumber('laporan')
+        ->name('laporan.show');
+
     Route::middleware('atasan')->group(function () {
 
         Route::get('/karyawan', [MenuDataKaryawan::class, 'index'])
@@ -46,5 +64,19 @@ Route::middleware('auth')->group(function () {
 
         Route::put('/karyawan/{id}', [MenuDataKaryawan::class, 'update'])
             ->name('karyawan.update');
+
+        Route::get('/program_kerja/tambah', [ProgramKerjaController::class, 'tambah'])
+            ->name('program_kerja.tambah');
+
+        Route::post('/program_kerja', [ProgramKerjaController::class, 'simpan'])
+            ->name('program_kerja.simpan');
+
+        Route::get('/program_kerja/{programKerja}/ubah', [ProgramKerjaController::class, 'ubah'])
+            ->whereNumber('programKerja')
+            ->name('program_kerja.ubah');
+
+        Route::put('/program_kerja/{programKerja}', [ProgramKerjaController::class, 'perbarui'])
+            ->whereNumber('programKerja')
+            ->name('program_kerja.perbarui');
     });
 });

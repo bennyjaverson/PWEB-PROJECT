@@ -22,6 +22,10 @@ body {
     /* padding: 25px 20px; */
 }
 
+.sidebar-custom {
+    overflow-y: auto;
+}
+
 .sidebar-custom h2 {
     font-size: 22px;
     margin-bottom: 35px;
@@ -81,12 +85,19 @@ main p {
 
 /* Responsif */
 @media (max-width: 768px) {
-    .sidebar {
-        width: 190px;
+    .sidebar-custom {
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
     }
 
     .main-content {
-        margin-left: 190px;
+        margin-left: 0;
+    }
+
+    .navbar .container-fluid {
+        flex-wrap: wrap;
+        gap: 12px;
     }
 
     .navbar {

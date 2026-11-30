@@ -3,7 +3,7 @@
     <div class="container-fluid">
 
         <span class="navbar-brand fw-bold">
-            @yield('menu')
+            @yield('menu', 'Dashboard')
         </span>
 
         <div class="d-flex align-items-center gap-3">
