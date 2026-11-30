@@ -79,6 +79,11 @@
                             <span style="width: {{ $programKerja->progres }}%"></span>
                         </div>
                     </div>
+                    @if ($karyawan && ($programKerja->id_penanggungjawab === $karyawan->id_karyawan || $programKerja->kontributors->contains('id_karyawan', $karyawan->id_karyawan)))
+                        <div class="form-aksi">
+                            <a class="tombol-batal" href="{{ route('laporan.tambah', ['id_program_kerja' => $programKerja->id_program_kerja]) }}">Tambah progres</a>
+                        </div>
+                    @endif
                     @if (auth()->user()->is_atasan)
                         <div class="form-aksi">
                             <a class="tombol-batal" href="{{ route('program_kerja.ubah', $programKerja) }}">Ubah</a>
