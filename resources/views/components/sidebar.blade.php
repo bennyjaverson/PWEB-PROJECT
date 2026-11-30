@@ -1,10 +1,10 @@
 ﻿@auth
-{{-- <link rel="stylesheet" href="{{ asset('css/sidebar.css') }}"> --}}
+<link rel="stylesheet" href="{{ asset('css/sidebar.css') }}">
 <aside class="sidebar_container" aria-label="Sidebar sistem monitoring">
     <div class="sidebar_top">
         <header class="brand_header">
-            <p class="brand_title">Sistem Monitoring</p>
-            <p class="brand_subtitle">Monitoring &amp; Presensi</p>
+            <h1 class="brand_title">Poker</h1>
+            <p class="brand_subtitle">Monitoring & Presensi</p>
         </header>
         <nav aria-label="Menu utama">
             <ul class="nav_list">

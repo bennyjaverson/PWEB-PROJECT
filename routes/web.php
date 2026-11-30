@@ -37,3 +37,11 @@ Route::get('/program_kerja/tambah', [ProgramKerjaController::class, 'tambah'])
 Route::post('/program_kerja', [ProgramKerjaController::class, 'simpan'])
     ->middleware('auth')
     ->name('program_kerja.simpan');
+
+Route::get('/program_kerja/{programKerja}/ubah', [ProgramKerjaController::class, 'ubah'])
+    ->middleware('auth')
+    ->name('program_kerja.ubah');
+
+Route::put('/program_kerja/{programKerja}', [ProgramKerjaController::class, 'perbarui'])
+    ->middleware('auth')
+    ->name('program_kerja.perbarui');

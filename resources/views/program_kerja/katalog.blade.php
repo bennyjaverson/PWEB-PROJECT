@@ -12,6 +12,10 @@
     @include('components.sidebar')
 
     <main class="main-content">
+        @if (session('sukses'))
+            <p role="status">{{ session('sukses') }}</p>
+        @endif
+
         <section class="program-kerja-header">
             <div>
                 <h1>Katalog Program Kerja</h1>
@@ -75,6 +79,11 @@
                             <span style="width: {{ $programKerja->progres }}%"></span>
                         </div>
                     </div>
+                    @if (auth()->user()->is_atasan)
+                        <div class="form-aksi">
+                            <a class="tombol-batal" href="{{ route('program_kerja.ubah', $programKerja) }}">Ubah</a>
+                        </div>
+                    @endif
                 </article>
             @empty
                 <p class="program-kerja-kosong">

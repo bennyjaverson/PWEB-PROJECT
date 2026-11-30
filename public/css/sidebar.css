@@ -79,6 +79,16 @@ body {
     overflow-wrap: break-word;
 }
 
+@media (min-width: 601px) {
+    .sidebar_container {
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        align-self: flex-start;
+        overflow-y: auto;
+    }
+}
+
 @media (max-width: 600px) {
     body {
         flex-direction: column;
