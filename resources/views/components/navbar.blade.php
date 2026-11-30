@@ -11,7 +11,7 @@
             @auth
                 @if(!auth()->user()->is_atasan)
                     <a href="#"
-                       class="btn btn-primary" style="background-color: #A14646; border-color: ">
+                       class="btn btn-primary" style="background-color: #ffca95; border-color: #A14646; color: #A14646;">
                         Presensi
                     </a>
                 @endif

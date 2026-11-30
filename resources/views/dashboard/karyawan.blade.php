@@ -4,8 +4,10 @@
 
 @section('content')
 
-    <h1>Dashboard Karyawan</h1>
+    <h3>Selamat datang, {{ Auth::user()->nama_lengkap }}!</h3>
 
-    <p>Selamat datang, {{ Auth::user()->nama_lengkap }}!</p>
+    <div class="card">
+        apap
+    </div>
 
 @endsection
