@@ -273,5 +273,29 @@ class DatabaseSeeder extends Seeder
                 ]
             );
         }
+
+        $laporanData = [
+            [$budi, $program1, '2026-11-25'],
+            [$siti, $program1, '2026-11-26'],
+            [$siti, $program2, '2026-11-27'],
+            [$andi, $program2, '2026-11-28'],
+            [$budi, $program3, '2026-11-29'],
+        ];
+
+        foreach ($laporanData as [$idKaryawan, $idProgram, $tanggal]) {
+            $kontributor = DB::table('kontributors')
+                ->where('id_karyawan', $idKaryawan)
+                ->where('id_program_kerja', $idProgram)
+                ->first();
+
+            DB::table('laporans')->updateOrInsert(
+                [
+                    'tanggal_progres' => $tanggal,
+                    'id_program_kerja' => $idProgram,
+                    'progres_by' => $kontributor->id_kontributor,
+                ],
+                ['created_at' => now(), 'updated_at' => now()]
+            );
+        }
     }
 }
