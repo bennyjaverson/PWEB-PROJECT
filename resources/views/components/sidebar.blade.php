@@ -27,7 +27,7 @@
                 @if (auth()->user()->is_atasan)
                     <li><span class="nav_link" aria-current="page">Akun dan Anggota</span></li>
                     <li><span class="nav_link" aria-current="page">Divisi</span></li>
-                    <li><span class="nav_link" aria-current="page">Laporan dan Rekapitulasi</span></li>
+                    <li><a class="nav_link" href="{{ route('laporan_report.laporan_report') }}">Laporan dan Rekapitulasi</a></li>
                 @endif
             </ul>
         </nav>
