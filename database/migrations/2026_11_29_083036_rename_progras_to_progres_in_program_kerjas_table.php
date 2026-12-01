@@ -8,15 +8,19 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('program_kerjas', function (Blueprint $table) {
-            $table->renameColumn('progras', 'progres');
-        });
+        if (Schema::hasColumn('program_kerjas', 'progras')) {
+            Schema::table('program_kerjas', function (Blueprint $table) {
+                $table->renameColumn('progras', 'progres');
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('program_kerjas', function (Blueprint $table) {
-            $table->renameColumn('progres', 'progras');
-        });
+        if (Schema::hasColumn('program_kerjas', 'progres')) {
+            Schema::table('program_kerjas', function (Blueprint $table) {
+                $table->renameColumn('progres', 'progras');
+            });
+        }
     }
 };
