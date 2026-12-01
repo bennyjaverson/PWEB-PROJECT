@@ -13,7 +13,7 @@
 <aside class="bg-dark text-white position-fixed top-0 start-0 vh-100 p-3"
        style="width: 250px;">
 
-    <h4 class="fw-bold mb-4">PWEB PROJECT</h4>
+    <h4 class="fw-bold mb-4">POKER</h4>
 
     <div class="nav flex-column gap-2">
 

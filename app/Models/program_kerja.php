@@ -9,8 +9,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class program_kerja extends Model
 {
-    protected $primary = 'id_program_kerja';
-    protected $fillable = ['nama_program_kerja','deskripsi','tanggal_dimulai','tanggal_tenggat','id_penanggungjawab','progres'];
+    protected $primaryKey = 'id_program_kerja';
+    protected $fillable = ['nama_program_kerja','deskripsi','tanggal_dimulai','tanggal_tenggat','id_penanggungjawab','progres',];
     protected $attributes =['status_progres'=>'Belum'];
 
     public function penanggungjawab(): BelongsTo{
