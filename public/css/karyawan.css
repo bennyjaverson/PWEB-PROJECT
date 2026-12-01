@@ -1,0 +1,30 @@
+.modul-karyawan .form-page {
+    max-width: 800px;
+}
+
+.modul-karyawan .card {
+    border-radius: 10px;
+}
+
+.modul-karyawan .card-body {
+    padding: 25px;
+}
+
+.modul-karyawan .table th {
+    background-color: #A14646;
+    color: white;
+}
+
+.modul-karyawan .table th,
+.modul-karyawan .table td:last-child {
+    white-space: nowrap;
+}
+
+.modul-karyawan .form-label {
+    font-weight: bold;
+}
+
+.modul-karyawan .status-label {
+    background-color: #ffca95;
+    color: #743232;
+}

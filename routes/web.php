@@ -7,6 +7,7 @@ use App\Http\Controllers\MenuDataKaryawan;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramKerjaController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\KehadiranController;
 
 Route::get('/', function () {
     return redirect()->route('login');

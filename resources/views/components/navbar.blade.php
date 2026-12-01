@@ -1,14 +1,46 @@
-<header class="app-header">
-    <div class="d-flex align-items-center gap-3 min-w-0">
-        <button class="btn app-menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSidebar" aria-controls="appSidebar" aria-label="Buka menu utama">
-            <span aria-hidden="true">Menu</span>
-        </button>
-        <p class="app-page-name mb-0">@yield('menu', 'Dashboard')</p>
-    </div>
+@auth
+<nav class="navbar shadow-sm px-4 py-3">
+    <div class="container-fluid">
+        <span class="navbar-brand fw-bold">
+            @yield('menu', 'POKER')
+        </span>
 
-    @auth
-        @if(!auth()->user()->is_atasan)
-            <button class="btn btn-primary ms-auto" type="button" disabled>Presensi</button>
-        @endif
-    @endauth
-</header>
+        <div class="d-flex align-items-center gap-3">
+            @if(!auth()->user()->is_atasan)
+                <a href="#" class="btn tombol-presensi">
+                    Presensi
+                </a>
+            @endif
+
+            <div class="dropdown">
+                <button class="btn btn-light dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                    {{ auth()->user()->nama_lengkap }}
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                        <a class="dropdown-item"
+                           href="{{ route('profile.index') }}">
+                            Profile
+                        </a>
+                    </li>
+
+                    <li>
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+
+                            <button type="submit"
+                                    class="dropdown-item text-danger">
+                                Logout
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+@endauth

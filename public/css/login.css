@@ -1,53 +1,79 @@
-/* The login page uses the same structured warm surfaces as the authenticated workspace. */
 .login-body {
+    min-height: 100vh;
     display: flex;
-    min-height: 100dvh;
     flex-direction: column;
-}
-
-.login-header,
-.login-footer {
-    padding: 1rem clamp(1rem, 5vw, 3rem);
+    background-color: #f9f4f1;
 }
 
 .login-header {
-    border-bottom: 1px solid var(--color-line);
-}
-
-.login-shell {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    margin-inline: auto;
-    max-width: 28rem;
-    padding: 1rem;
-}
-
-.login-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-radius: 0.875rem;
-    width: 100%;
+    padding: 24px 30px;
 }
 
 .login-brand {
-    color: var(--color-primary-dark);
-    font-size: 1.4rem;
-    font-weight: 800;
-    letter-spacing: 0.03em;
+    color: #A14646;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.login-shell {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    background-color: white;
+    border: 1px solid #e1d6d0;
+    border-radius: 10px;
 }
 
 .login-card h1 {
-    font-size: clamp(1.75rem, 7vw, 2.25rem);
-    font-weight: 800;
-    letter-spacing: -0.025em;
+    margin-bottom: 10px;
+    color: #302724;
+    font-size: 28px;
+    font-weight: bold;
 }
 
-.login-card p,
-.login-footer {
-    color: var(--color-muted);
+.login-description {
+    margin-bottom: 24px;
+    color: #64748b;
+    font-size: 14px;
 }
 
 .login-footer {
-    font-size: 0.8125rem;
+    padding: 20px 30px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Pesan dari ui.js */
+.login-body .app-status {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    left: 20px;
+    width: fit-content;
+    max-width: calc(100% - 40px);
+    padding: 12px 16px;
+    background-color: white;
+    border: 1px solid #e1d6d0;
+    border-radius: 6px;
+    color: #302724;
+    z-index: 1050;
+}
+
+@media (max-width: 576px) {
+    .login-card {
+        padding: 24px;
+    }
+
+    .login-header,
+    .login-footer {
+        padding: 20px;
+    }
 }

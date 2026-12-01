@@ -1,0 +1,15 @@
+.modul-profil .form-page {
+    max-width: 800px;
+}
+
+.modul-profil .card-body {
+    padding: 25px;
+}
+
+.modul-profil .profile-list dt {
+    color: #64748b;
+}
+
+.modul-profil .profile-list dd {
+    margin-bottom: 20px;
+}

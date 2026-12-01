@@ -2,6 +2,7 @@
 
 @section('title', 'Program Kerja')
 @section('menu', 'Program Kerja')
+@section('modul', 'modul-program')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/program_kerja.css') }}">

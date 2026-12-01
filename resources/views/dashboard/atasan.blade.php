@@ -2,7 +2,11 @@
 
 @section('title', 'Dashboard Atasan')
 @section('menu', 'Dashboard')
+@section('modul', 'modul-dashboard')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+@endpush
 @section('content')
 <div class="page-section">
     <div class="page-header">

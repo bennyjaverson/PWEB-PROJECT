@@ -2,6 +2,11 @@
 
 @section('title', 'Profil Saya')
 @section('menu', 'Profil Saya')
+@section('modul', 'modul-profil')
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/profil.css') }}">
+@endpush
 
 @section('content')
 <div class="form-page">

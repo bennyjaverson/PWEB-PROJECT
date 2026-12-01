@@ -2,7 +2,11 @@
 
 @section('title', 'Detail Laporan')
 @section('menu', 'Detail Laporan')
+@section('modul', 'modul-laporan')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/laporan.css') }}">
+@endpush
 @section('content')
 <div class="form-page">
     <div class="page-header">

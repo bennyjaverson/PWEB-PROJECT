@@ -1,0 +1,21 @@
+.modul-kehadiran .card {
+    border-radius: 10px;
+}
+
+.modul-kehadiran .card-body {
+    padding: 25px;
+}
+
+.modul-kehadiran .table th {
+    background-color: #A14646;
+    color: white;
+}
+
+.modul-kehadiran .table th,
+.modul-kehadiran .table td:last-child {
+    white-space: nowrap;
+}
+
+.modul-kehadiran .form-label {
+    font-weight: bold;
+}

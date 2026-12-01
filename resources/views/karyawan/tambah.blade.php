@@ -2,6 +2,11 @@
 
 @section('title', 'Tambah Data Akun')
 @section('menu', 'Tambah Data Akun')
+@section('modul', 'modul-karyawan')
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/karyawan.css') }}">
+@endpush
 
 @section('content')
 <div class="form-page">

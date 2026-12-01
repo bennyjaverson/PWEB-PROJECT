@@ -2,7 +2,11 @@
 
 @section('title', 'Laporan dan Rekapitulasi')
 @section('menu', 'Laporan')
+@section('modul', 'modul-laporan')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/laporan.css') }}">
+@endpush
 @section('content')
 <div class="page-section">
     <div class="page-header">

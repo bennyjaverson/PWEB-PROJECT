@@ -2,6 +2,11 @@
 
 @section('title', 'Tambah Program Kerja')
 @section('menu', 'Tambah Program Kerja')
+@section('modul', 'modul-program')
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/program_kerja.css') }}">
+@endpush
 
 @section('content')
 <div class="form-page">

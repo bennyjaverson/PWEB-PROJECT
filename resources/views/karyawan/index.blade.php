@@ -2,6 +2,11 @@
 
 @section('title', 'Data Karyawan')
 @section('menu', 'Data Karyawan')
+@section('modul', 'modul-karyawan')
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/karyawan.css') }}">
+@endpush
 
 @section('content')
 <div class="page-section">

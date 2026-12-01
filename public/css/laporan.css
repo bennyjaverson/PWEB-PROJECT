@@ -1,0 +1,8 @@
+.modul-laporan .table > thead > tr > th {
+    background-color: #A14646;
+    color: white;
+}
+
+.modul-laporan .table td:last-child {
+    white-space: nowrap;
+}
