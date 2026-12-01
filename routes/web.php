@@ -5,6 +5,7 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MenuDataKaryawan;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\DivisiController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -46,5 +47,7 @@ Route::middleware('auth')->group(function () {
 
         Route::put('/karyawan/{id}', [MenuDataKaryawan::class, 'update'])
             ->name('karyawan.update');
+
+        Route::resource('divisi', DivisiController::class);
     });
 });
