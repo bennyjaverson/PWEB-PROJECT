@@ -1,102 +1,66 @@
-
-@extends('layouts.dashboard')
+@extends('layouts.layout')
 
 @section('title', 'Data Karyawan')
 @section('menu', 'Data Karyawan')
 
 @section('content')
-
-<div class="container-fluid p-4">
-
-    <h3 class="fw-bold mb-4">Data Karyawan</h3>
+<div class="page-section">
+    <div class="page-header">
+        <div>
+            <h1 class="page-heading">Data karyawan</h1>
+        </div>
+        <a href="{{ route('karyawan.create') }}" class="btn btn-primary fw-bold">Tambah data akun</a>
+    </div>
 
     @if(session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
+        <div class="alert alert-success" role="status">{{ session('success') }}</div>
     @endif
 
-    <div class="card shadow-sm border-0">
-        <div class="card-body">
-
+    <div class="card">
+        <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-hover align-middle">
-
-                    <thead class="table-light">
+                    <thead>
                         <tr>
-                            <th>Nama Lengkap</th>
-                            <th>NIK</th>
-                            <th>Email</th>
-                            <th>No HP</th>
-                            <th>Divisi</th>
-                            <th>Status</th>
-                            <th>Aksi</th>
+                            <th scope="col">Nama lengkap</th>
+                            <th scope="col">NIK</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Nomor HP</th>
+                            <th scope="col">Divisi</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Aksi</th>
                         </tr>
                     </thead>
-
                     <tbody>
                         @forelse($akuns as $akun)
                             <tr>
-                                <td>{{ $akun->nama_lengkap }}</td>
-
-                                <td>
-                                    {{ $akun->karyawans?->NIK ?? '-' }}
-                                </td>
-
+                                <td class="fw-semibold">{{ $akun->nama_lengkap }}</td>
+                                <td>{{ $akun->karyawans?->NIK ?? '-' }}</td>
                                 <td>{{ $akun->email }}</td>
-
                                 <td>{{ $akun->noHP }}</td>
-
+                                <td>{{ $akun->karyawans?->divisis?->nama_divisi ?? '-' }}</td>
                                 <td>
-                                    {{ $akun->karyawans?->divisis?->nama_divisi ?? '-' }}
+                                    <span class="badge {{ $akun->is_atasan ? 'text-bg-primary' : 'status-label' }}">
+                                        {{ $akun->is_atasan ? 'Atasan' : 'Karyawan' }}
+                                    </span>
                                 </td>
-
-                                <td>
-                                    @if($akun->is_atasan)
-                                        <span class="badge bg-primary">
-                                            Atasan
-                                        </span>
-                                    @else
-                                        <span class="badge bg-success">
-                                            Karyawan
-                                        </span>
-                                    @endif
-                                </td>
-
-                                <td>
-                                    <a href="{{ route('karyawan.edit', $akun->id_akun) }}"
-                                       class="btn btn-sm btn-warning">
-                                        Ubah
-                                    </a>
+                                <td class="text-nowrap">
+                                    <a href="{{ route('karyawan.edit', $akun->id_akun) }}" class="btn btn-sm btn-warning">Ubah</a>
                                 </td>
                             </tr>
-
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center">
-                                    Belum ada data akun.
-                                </td>
+                                <td colspan="7" class="py-5 text-center text-body-secondary">Belum ada data akun. Tambahkan akun untuk memulai.</td>
                             </tr>
                         @endforelse
                     </tbody>
-
                 </table>
             </div>
-
-            <div class="mt-3">
-                {{ $akuns->links('pagination::bootstrap-5') }}
-            </div>
-
         </div>
     </div>
 
     <div class="mt-4">
-        <a href="{{ route('karyawan.create') }}"
-           class="btn btn-primary">
-            + Tambah Data Akun
-        </a>
+        {{ $akuns->links('pagination::bootstrap-5') }}
     </div>
-
 </div>
-
 @endsection

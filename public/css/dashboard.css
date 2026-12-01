@@ -1,110 +1,501 @@
+/* Terracotta identifies the workspace; its darker step keeps white button labels readable. */
+:root {
+    --color_primary_dark: #A14646;
+    --color_primary: #DA6556;
+    --color_secondary: #EB895B;
+    --color_accent: #FDB773;
+    --color-primary-dark: var(--color_primary_dark);
+    --color-primary: var(--color_primary);
+    --color-secondary: var(--color_secondary);
+    --color-accent: var(--color_accent);
+    --color-canvas: #FFF9F4;
+    --color-surface: #FFFFFF;
+    --color-panel: #FFF5EF;
+    --color-hover: #FFF0E6;
+    --color-ink: #3B2622;
+    --color-muted: #684F4A;
+    --color-line: #E8D4CC;
+    --color-control: #A14646;
+    --color-link: #7D2F2F;
+    --color-focus: #A14646;
+}
 
-/* Reset dasar */
-* {
+:root {
+    color-scheme: light;
+    --bs-primary: #A14646;
+    --bs-primary-rgb: 161, 70, 70;
+    --bs-secondary: #684F4A;
+    --bs-secondary-rgb: 104, 79, 74;
+    --bs-body-color: var(--color-ink);
+    --bs-body-bg: var(--color-canvas);
+    --bs-emphasis-color: var(--color-ink);
+    --bs-secondary-color: var(--color-muted);
+    --bs-border-color: var(--color-line);
+    --bs-link-color: var(--color-link);
+    --bs-link-hover-color: var(--color-link);
+}
+
+
+body.app-body,
+body.login-body {
+    min-height: 100dvh;
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    /* System sans keeps dense forms legible without a late-loading font shifting the page. */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-wrap: anywhere;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f9f4f1;
-    min-height: 100vh;
+.app-main-shell {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 100dvh;
+    min-width: 0;
 }
 
-/* Sidebar */
-.sidebar-custom {
-    /* position: fixed;
-    width: 250px;
-    height: 100vh; */
-    background-color: #A14646;
-    /* color: white; */
-    /* padding: 25px 20px; */
+.skip-link {
+    position: fixed;
+    top: -6rem;
+    left: 1rem;
+    z-index: 1080;
+    padding: 0.75rem 1rem;
+    background: var(--color-surface);
+    color: var(--color-ink);
 }
 
-.sidebar-custom {
+.skip-link:focus {
+    top: 1rem;
+}
+
+.app-sidebar {
+    --bs-offcanvas-width: 17rem;
+    background-color: var(--color-primary-dark) !important;
+    color: #FFFFFF;
+}
+
+.app-sidebar__inner {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
     overflow-y: auto;
+    padding: 1.5rem 1rem;
 }
 
-.sidebar-custom h2 {
-    font-size: 22px;
-    margin-bottom: 35px;
-}
-
-.nav {
-    gap: 15px;
-}
-
-.nav a {
-    color: #e1cbcb;
+.app-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #FFFFFF;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
     text-decoration: none;
-    padding: 12px 15px;
-    border-radius: 8px;
-    transition: 0.3s;
 }
 
-.nav a:hover {
-    background-color: #d65c55;
-    color: white;
+.app-brand:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
 }
 
-/* Area utama */
-.main-content {
-    margin-left: 250px;
-    min-height: 100vh;
+.app-brand__description {
+    margin: 0.25rem 0 1.75rem;
+    color: #FFE6D7;
+    font-size: 0.875rem;
 }
 
-/* Navbar */
-.navbar {
-    /* height: 75px; */
-    background-color: #DA6556;
-    /* display: flex; */
-    /* justify-content: space-between; */
-    /* align-items: center; */
-    /* padding: 0 30px; */
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+.app-nav {
+    gap: 0.35rem;
 }
 
-.user-info {
-    gap: 50px;
+.app-sidebar .nav-link,
+.app-profile-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border-radius: 0.5rem;
+    color: #FFFFFF;
+    font-weight: 650;
+    padding: 0.65rem 0.8rem;
+    text-decoration: none;
 }
 
-/* Konten halaman */
-main {
-    padding: 30px;
+.app-sidebar .nav-link:hover,
+.app-sidebar .nav-link:active,
+.app-sidebar .nav-link.active,
+.app-profile-link:hover,
+.app-profile-link:active,
+.app-profile-link.active {
+    background: #FFFFFF;
+    color: #7D2F2F;
 }
 
-main h1 {
-    color: #1e293b;
-    margin-bottom: 12px;
+.app-sidebar .nav-link:hover,
+.app-profile-link:hover {
+    text-decoration: underline;
 }
 
-main p {
-    color: #64748b;
+.app-sidebar__footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.32);
+    margin-top: auto;
+    padding-top: 1rem;
 }
 
-/* Responsif */
-@media (max-width: 768px) {
-    .sidebar-custom {
-        position: static !important;
-        width: 100% !important;
-        height: auto !important;
+.app-user-info {
+    color: #FFFFFF;
+}
+
+.app-user-info .small {
+    color: #FFE6D7;
+}
+
+.app-sidebar .btn-close {
+    filter: invert(1);
+}
+
+.app-sidebar .btn-close,
+.app-menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.app-header {
+    align-items: center;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: space-between;
+    min-height: 72px;
+    padding: 0.75rem clamp(1rem, 2.5vw, 2rem);
+}
+
+.app-header > div,
+.min-w-0 {
+    min-width: 0;
+}
+
+.app-page-name {
+    color: var(--color-ink);
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    font-weight: 750;
+}
+
+.app-menu-toggle,
+.app-user-toggle {
+    background: var(--color-surface);
+    border: 1px solid var(--color-control);
+    color: var(--color-ink);
+    font-weight: 650;
+}
+
+.app-menu-toggle:hover,
+.app-menu-toggle:active,
+.app-user-toggle:hover,
+.app-user-toggle:active {
+    background: var(--color-hover) !important;
+    border-color: var(--color-control) !important;
+    color: var(--color-ink) !important;
+    text-decoration: underline;
+}
+
+.app-header .dropdown {
+    margin-left: auto;
+}
+
+.app-user-toggle {
+    max-width: min(15rem, 100%);
+    white-space: normal;
+    text-align: left;
+}
+
+.app-user-menu {
+    --bs-dropdown-bg: var(--color-surface);
+    --bs-dropdown-link-color: var(--color-ink);
+    --bs-dropdown-link-hover-bg: var(--color-hover);
+    --bs-dropdown-link-hover-color: var(--color-ink);
+    --bs-dropdown-link-active-bg: #A14646;
+    --bs-dropdown-link-active-color: #FFFFFF;
+    border-color: var(--color-line);
+    /* The account menu is the only floating surface; shadow separates it from the page. */
+    box-shadow: 0 0.75rem 1.5rem rgba(30, 15, 12, 0.16);
+}
+
+.app-user-menu .dropdown-item {
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+}
+
+.app-content {
+    flex: 1;
+    margin-inline: auto;
+    max-width: 1500px;
+    padding: clamp(1rem, 2.5vw, 2rem);
+}
+
+.app-footer {
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    padding: 1rem clamp(1rem, 2.5vw, 2rem);
+}
+
+.page-section {
+    margin-inline: auto;
+    max-width: 1180px;
+}
+
+.page-header {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.page-heading {
+    color: var(--color-ink);
+    font-size: clamp(1.55rem, 3vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+
+.page-description {
+    color: var(--color-muted);
+    margin: 0.45rem 0 0;
+    max-width: 42rem;
+}
+
+.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 0.875rem;
+}
+
+.card-body {
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.form-page {
+    max-width: 760px;
+}
+
+.form-label {
+    color: var(--color-ink);
+    font-weight: 700;
+}
+
+.form-control,
+.form-select {
+    background-color: var(--color-surface);
+    border-color: var(--color-control);
+    color: var(--color-ink);
+    min-height: 44px;
+}
+
+textarea.form-control {
+    min-height: 7rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--color-surface);
+    border-color: var(--color-control);
+    color: var(--color-ink);
+    box-shadow: none;
+}
+
+.btn {
+    align-items: center;
+    display: inline-flex;
+    justify-content: center;
+    min-height: 44px;
+}
+
+.btn-primary {
+    --bs-btn-bg: #A14646;
+    --bs-btn-border-color: #A14646;
+    --bs-btn-hover-bg: #7D2F2F;
+    --bs-btn-hover-border-color: #7D2F2F;
+    --bs-btn-active-bg: #6B2525;
+    --bs-btn-active-border-color: #6B2525;
+    --bs-btn-disabled-bg: #A14646;
+    --bs-btn-disabled-border-color: #A14646;
+}
+
+.btn-secondary {
+    --bs-btn-bg: #684F4A;
+    --bs-btn-border-color: #684F4A;
+    --bs-btn-hover-bg: #4E3935;
+    --bs-btn-hover-border-color: #4E3935;
+    --bs-btn-active-bg: #3B2A27;
+    --bs-btn-active-border-color: #3B2A27;
+}
+
+.btn-warning {
+    --bs-btn-color: #3B2622;
+    --bs-btn-bg: #FDB773;
+    --bs-btn-border-color: #A14646;
+    --bs-btn-hover-color: #3B2622;
+    --bs-btn-hover-bg: #EB895B;
+    --bs-btn-hover-border-color: #A14646;
+    --bs-btn-active-color: #3B2622;
+    --bs-btn-active-bg: #EB895B;
+    --bs-btn-active-border-color: #A14646;
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--color-ink);
+    --bs-btn-border-color: var(--color-control);
+    --bs-btn-hover-color: var(--color-ink);
+    --bs-btn-hover-bg: var(--color-hover);
+    --bs-btn-hover-border-color: var(--color-control);
+    --bs-btn-active-color: var(--color-ink);
+    --bs-btn-active-bg: var(--color-hover);
+    --bs-btn-active-border-color: var(--color-control);
+}
+
+.btn:hover {
+    text-decoration: underline;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: var(--color-hover);
+    --bs-table-hover-color: var(--color-ink);
+    --bs-table-color: var(--color-ink);
+    --bs-table-border-color: var(--color-line);
+    margin-bottom: 0;
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.9rem 0.75rem;
+}
+
+.table thead th {
+    background: var(--color-panel);
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    vertical-align: middle;
+}
+
+.badge {
+    border-radius: 0.375rem;
+    font-weight: 700;
+    padding: 0.45em 0.65em;
+}
+
+.status-label {
+    background: var(--color-panel);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+}
+
+.profile-list dt {
+    color: var(--color-muted);
+}
+
+.profile-list dd {
+    margin-bottom: 1.25rem;
+}
+
+.pagination {
+    --bs-pagination-color: var(--color-link);
+    --bs-pagination-bg: var(--color-surface);
+    --bs-pagination-hover-color: var(--color-link);
+    --bs-pagination-hover-bg: var(--color-hover);
+    --bs-pagination-active-bg: #A14646;
+    --bs-pagination-active-border-color: #A14646;
+}
+
+.page-link {
+    display: inline-flex;
+    min-height: 44px;
+    min-width: 44px;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-status {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    left: 1rem;
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    z-index: 1090;
+    border: 1px solid var(--color-control);
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    padding: 0.75rem 1rem;
+}
+
+:is(a[href], button, select, label[for], input[type="checkbox"], input[type="radio"], summary) {
+    cursor: pointer;
+}
+
+:disabled,
+[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.app-sidebar :is(a, button):focus-visible {
+    outline-color: #FFFFFF;
+}
+
+@media (min-width: 992px) {
+    body.app-body {
+        display: flex;
     }
 
-    .main-content {
-        margin-left: 0;
+    .app-sidebar {
+        display: flex !important;
+        flex: 0 0 17rem;
+        height: 100dvh;
+        position: sticky !important;
+        top: 0;
     }
 
-    .navbar .container-fluid {
-        flex-wrap: wrap;
-        gap: 12px;
+    .app-main-shell {
+        min-height: 100dvh;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .app-user-toggle {
+        max-width: 10rem;
     }
 
-    .navbar {
-        padding: 0 15px;
+    .page-header {
+        align-items: stretch;
     }
 
-    main {
-        padding: 20px 15px;
+    .page-header .btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
     }
 }

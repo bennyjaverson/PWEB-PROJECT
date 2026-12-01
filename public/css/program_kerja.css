@@ -1,41 +1,14 @@
-.modul-program {
-    overflow-wrap: anywhere;
+.program-description {
+    max-width: 28rem;
 }
 
-.modul-program p {
-    color: #495057;
+.program-name {
+    max-width: 26rem;
+    min-width: 15rem;
 }
 
-.modul-program .form-program {
-    max-width: 750px;
-}
-
-.modul-program .kolom-program {
-    min-width: 240px;
-    max-width: 360px;
-}
-
-.modul-program .btn {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.modul-program :is(a[href], button, select, label[for]) {
-    cursor: pointer;
-}
-
-.modul-program :is(button, select):disabled {
-    cursor: not-allowed;
-}
-
-.modul-program .form-control,
-.modul-program .form-select {
-    border-color: #6c757d;
-}
-
-.modul-program :is(a, button, input, select, textarea):focus-visible {
-    outline: 3px solid #212529;
-    outline-offset: 3px;
+@media (max-width: 575.98px) {
+    .program-name {
+        min-width: 13rem;
+    }
 }

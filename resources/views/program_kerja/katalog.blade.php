@@ -1,4 +1,4 @@
-@extends('layouts.dashboard')
+@extends('layouts.layout')
 
 @section('title', 'Program Kerja')
 @section('menu', 'Program Kerja')
@@ -8,22 +8,29 @@
 @endpush
 
 @section('content')
-<div class="container-fluid p-0 p-lg-4 modul-program">
-    <h1 class="h3 fw-bold mb-3">Program Kerja</h1>
-    <p class="mb-4">{{ auth()->user()->is_atasan ? 'Daftar seluruh program kerja.' : 'Program kerja yang menjadi tanggung jawab atau tugas Anda.' }}</p>
+<div class="page-section">
+    <div class="page-header">
+        <div>
+            <h1 class="page-heading">Program kerja</h1>
+            <p class="page-description">{{ auth()->user()->is_atasan ? 'Daftar program kerja yang dikelola tim.' : 'Program kerja yang menjadi tanggung jawab atau tugas Anda.' }}</p>
+        </div>
+        @if(auth()->user()->is_atasan)
+            <a href="{{ route('program_kerja.tambah') }}" class="btn btn-primary fw-bold">Tambah program kerja</a>
+        @endif
+    </div>
 
     @if(session('sukses'))
         <div class="alert alert-success" role="status">{{ session('sukses') }}</div>
     @endif
 
-    <div class="card shadow-sm border-0">
-        <div class="card-body">
+    <div class="card">
+        <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-hover align-middle">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
-                            <th scope="col">Program Kerja</th>
-                            <th scope="col">Penanggung Jawab</th>
+                            <th scope="col">Program kerja</th>
+                            <th scope="col">Penanggung jawab</th>
                             <th scope="col">Anggota</th>
                             <th scope="col">Tenggat</th>
                             <th scope="col">Progres</th>
@@ -34,18 +41,18 @@
                     <tbody>
                         @forelse($programKerjas as $programKerja)
                             <tr>
-                                <td class="kolom-program">
+                                <td class="program-name">
                                     <div class="fw-bold">{{ $programKerja->nama_program_kerja }}</div>
-                                    <p class="small mb-0 mt-1">{{ $programKerja->deskripsi }}</p>
+                                    <p class="program-description small text-body-secondary mb-0 mt-1">{{ $programKerja->deskripsi }}</p>
                                     @if($karyawan && !auth()->user()->is_atasan)
-                                        <span class="small">{{ $programKerja->id_penanggungjawab === $karyawan->id_karyawan ? 'Penanggung Jawab' : 'Anggota' }}</span>
+                                        <span class="small fw-semibold text-body-secondary">{{ $programKerja->id_penanggungjawab === $karyawan->id_karyawan ? 'Penanggung jawab' : 'Anggota' }}</span>
                                     @endif
                                 </td>
                                 <td>{{ $programKerja->penanggungjawab?->akuns?->nama_lengkap ?? '-' }}</td>
                                 <td>{{ $programKerja->kontributors->count() }} orang</td>
                                 <td class="text-nowrap">{{ $programKerja->tanggal_tenggat }}</td>
                                 <td>{{ $programKerja->progres }}%</td>
-                                <td><span class="badge text-bg-light border text-dark">{{ $programKerja->status_progres->value }}</span></td>
+                                <td><span class="badge status-label">{{ $programKerja->status_progres->value }}</span></td>
                                 <td>
                                     <div class="d-flex flex-wrap gap-2">
                                         @if($karyawan && ($programKerja->id_penanggungjawab === $karyawan->id_karyawan || $programKerja->kontributors->contains('id_karyawan', $karyawan->id_karyawan)))
@@ -59,7 +66,9 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center py-4">Belum ada program kerja{{ auth()->user()->is_atasan ? '.' : ' yang ditugaskan kepada Anda.' }}</td>
+                                <td colspan="7" class="py-5 text-center text-body-secondary">
+                                    {{ auth()->user()->is_atasan ? 'Belum ada program kerja. Tambahkan program kerja untuk memulai.' : 'Belum ada program kerja yang ditugaskan kepada Anda.' }}
+                                </td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -67,11 +76,5 @@
             </div>
         </div>
     </div>
-
-    @if(auth()->user()->is_atasan)
-        <div class="mt-4">
-            <a href="{{ route('program_kerja.tambah') }}" class="btn btn-primary">+ Tambah Program Kerja</a>
-        </div>
-    @endif
 </div>
 @endsection

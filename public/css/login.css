@@ -1,98 +1,53 @@
-
-/* Pengaturan dasar halaman */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #1e293b, #334155);
-    min-height: 100vh;
-
+/* The login page uses the same structured warm surfaces as the authenticated workspace. */
+.login-body {
     display: flex;
-    justify-content: center;
+    min-height: 100dvh;
+    flex-direction: column;
+}
+
+.login-header,
+.login-footer {
+    padding: 1rem clamp(1rem, 5vw, 3rem);
+}
+
+.login-header {
+    border-bottom: 1px solid var(--color-line);
+}
+
+.login-shell {
+    display: flex;
+    flex: 1;
     align-items: center;
+    margin-inline: auto;
+    max-width: 28rem;
+    padding: 1rem;
 }
 
-/* Kotak login */
-.login-container {
-    background-color: white;
-    width: 400px;
-    padding: 40px;
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-}
-
-/* Judul */
-.login-container h2 {
-    text-align: center;
-    margin-bottom: 10px;
-    color: #1e293b;
-}
-
-.login-container p {
-    text-align: center;
-    color: #64748b;
-    margin-bottom: 30px;
-}
-
-/* Input */
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 8px;
-    color: #334155;
-    font-weight: bold;
-}
-
-.form-group input {
+.login-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 0.875rem;
     width: 100%;
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 14px;
-    outline: none;
 }
 
-.form-group input:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+.login-brand {
+    color: var(--color-primary-dark);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
 }
 
-/* Tombol login */
-.btn-login {
-    width: 100%;
-    padding: 13px;
-    background-color: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
+.login-card h1 {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
 }
 
-.btn-login:hover {
-    background-color: #1d4ed8;
+.login-card p,
+.login-footer {
+    color: var(--color-muted);
 }
 
-/* Pesan error */
-.error-message {
-    color: #dc2626;
-    font-size: 13px;
-    margin-top: 6px;
-}
-
-/* Responsif untuk layar kecil */
-@media (max-width: 480px) {
-    .login-container {
-        width: calc(100% - 32px);
-        padding: 28px;
-    }
+.login-footer {
+    font-size: 0.8125rem;
 }

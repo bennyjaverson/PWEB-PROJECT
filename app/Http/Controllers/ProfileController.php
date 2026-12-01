@@ -1,15 +1,14 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\akun;
 use Illuminate\Support\Facades\Auth;
-
-use Illuminate\Http\Request;
 
 class ProfileController extends Controller
 {
     public function index()
     {
-        $akun = Auth::user()->load('karyawans.divisis');
+        $akun = akun::with('karyawans.divisis')->findOrFail(Auth::id());
 
         return view('profile.index', compact('akun'));
     }
