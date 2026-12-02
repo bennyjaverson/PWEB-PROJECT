@@ -13,6 +13,7 @@ class laporan extends Model
         'tanggal_progres',
         'id_program_kerja',
         'progres_by',
+        'catatan',
     ];
 
     protected function casts(): array

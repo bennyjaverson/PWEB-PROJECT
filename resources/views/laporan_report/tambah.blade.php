@@ -55,7 +55,10 @@
                             <input type="number" id="nilai_progres" name="nilai_progres" class="form-control" min="0" max="100" step="0.01" value="{{ old('nilai_progres') }}" aria-describedby="progres-help" required>
                         </div>
                     </div>
-                    <p id="progres-help" class="text-body-secondary small mb-4">Laporan menyimpan tanggal dan pelapor. Persentase program akan diperbarui, bukan disimpan sebagai riwayat nilai.</p>
+                    <div class="mb-4">
+                        <label for="catatan" class="form-label">Catatan progres</label>
+                        <textarea id="catatan" name="catatan" class="form-control" rows="4" required>{{ old('catatan') }}</textarea>
+                    </div>
                     <div class="d-flex flex-wrap justify-content-end gap-2">
                         <a href="{{ route('laporan.index') }}" class="btn btn-secondary">Batal</a>
                         <button type="submit" class="btn btn-primary fw-bold">Simpan progres</button>

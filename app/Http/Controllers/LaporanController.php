@@ -65,6 +65,7 @@ class LaporanController extends Controller
             'id_program_kerja' => 'required|integer|exists:program_kerjas,id_program_kerja',
             'tanggal_progres' => 'required|date_format:Y-m-d|before_or_equal:today',
             'nilai_progres' => 'required|numeric|between:0,100',
+            'catatan' => 'required|string',
         ]);
 
         $laporan = DB::transaction(function () use ($karyawan, $data) {
@@ -96,6 +97,7 @@ class LaporanController extends Controller
                 'tanggal_progres' => $data['tanggal_progres'],
                 'id_program_kerja' => $program->id_program_kerja,
                 'progres_by' => $kontributor->id_kontributor,
+                'catatan' => $data['catatan'],
             ]);
 
             $program->progres = $data['nilai_progres'];
