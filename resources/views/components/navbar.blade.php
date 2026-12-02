@@ -7,10 +7,15 @@
 
         <div class="d-flex align-items-center gap-3">
             @if(!auth()->user()->is_atasan)
-                <a href="#" class="btn tombol-presensi">
-                    Presensi
-                </a>
+                <form action="{{ route('kehadiran.store') }}" method="POST">
+                    @csrf
+
+                    <button type="submit" class="btn tombol-presensi">
+                        Presensi
+                    </button>
+                </form>
             @endif
+
 
             <div class="dropdown">
                 <button class="btn btn-light dropdown-toggle"

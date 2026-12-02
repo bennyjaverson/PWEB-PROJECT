@@ -9,9 +9,9 @@
 
     {{-- Judul halaman --}}
     <div class="mb-4">
-        <h3 class="fw-bold">Kehadiran</h3>
+        <h3 class="fw-bold">Riwayat Kehadiran</h3>
         <p class="text-muted">
-            Lakukan presensi dan lihat riwayat kehadiranmu.
+            Lihat riwayat dan status kehadiranmu.
         </p>
     </div>
 
@@ -31,68 +31,6 @@
                 data-bs-dismiss="alert"></button>
         </div>
     @endif
-
-    {{-- Presensi Hari Ini --}}
-    <div class="card border-0 shadow-sm mb-4">
-
-        <div class="card-body p-4">
-
-            <h5 class="fw-bold mb-3">Presensi Hari Ini</h5>
-
-            <p class="text-muted mb-1">Tanggal</p>
-
-            <h6 class="mb-4">
-                {{ now()->format('d-m-Y') }}
-            </h6>
-
-            <p class="text-muted mb-2">Status Presensi</p>
-
-            @if($presensiHariIni)
-
-                @php
-                    $status = $presensiHariIni->status_kehadiran->value;
-
-                    $badge = match($status) {
-                        'Hadir' => 'success',
-                        'Sakit' => 'warning',
-                        'Izin' => 'info',
-                        'Alpha' => 'danger',
-                        default => 'secondary',
-                    };
-                @endphp
-
-                <h5>
-                    <span class="badge bg-{{ $badge }}">
-                        {{ $status }}
-                    </span>
-                </h5>
-
-                <div class="alert alert-success mt-3 mb-0">
-                    Kamu sudah melakukan presensi hari ini.
-                </div>
-
-            @else
-
-                <span class="badge bg-secondary mb-3">
-                    Belum Presensi
-                </span>
-
-                <p class="text-muted">
-                    Kamu belum melakukan presensi hari ini.
-                </p>
-
-                <form action="{{ route('kehadiran.store') }}" method="POST">
-                    @csrf
-
-                    <button type="submit" class="btn btn-primary">
-                        Presensi Sekarang
-                    </button>
-                </form>
-
-            @endif
-
-        </div>
-    </div>
 
     {{-- Riwayat Kehadiran --}}
     <div class="card border-0 shadow-sm">
