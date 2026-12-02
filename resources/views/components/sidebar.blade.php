@@ -18,8 +18,14 @@
                 Divisi
             </a>
 
-            <a href="#" class="nav-link text-white">
+            <a href="{{ route('kehadiran.kelola') }}"
+               class="nav-link text-white">
                 Kelola Kehadiran
+            </a>
+
+            <a href="{{ route('kontributor.index') }}"
+               class="nav-link text-white">
+                Kontributor
             </a>
         @else
             <a href="{{ route('dashboard.karyawan') }}"
@@ -27,12 +33,9 @@
                 Dashboard
             </a>
 
-            <a href="#" class="nav-link text-white">
+            <a href="{{ route('kehadiran.index') }}"
+               class="nav-link text-white">
                 Riwayat Kehadiran
-            </a>
-
-            <a href="#" class="nav-link text-white">
-                Tugas Saya
             </a>
         @endif
 
