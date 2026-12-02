@@ -9,6 +9,7 @@ use App\Http\Controllers\ProgramKerjaController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\KehadiranController;
 use App\Http\Controllers\KontributorController;
+use App\Http\Controllers\DivisiController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -111,5 +112,8 @@ Route::middleware('auth')->group(function () {
 
         Route::delete('/kontributor/{id}', [KontributorController::class, 'destroy'])
             ->name('kontributor.destroy');
+
+        // Divisi
+        Route::resource('divisi', DivisiController::class);
     });
 });

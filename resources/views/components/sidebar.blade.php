@@ -14,7 +14,8 @@
                 Data Karyawan
             </a>
 
-            <a href="#" class="nav-link text-white">
+            <a href="{{ route('divisi.index') }}"
+               class="nav-link text-white {{ request()->routeIs('divisi.*') ? 'active fw-bold' : '' }}">
                 Divisi
             </a>
 
