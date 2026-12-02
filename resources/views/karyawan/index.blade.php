@@ -11,9 +11,9 @@
 @section('content')
 <div class="page-section">
     <div class="page-header">
-        <div>
+        {{-- <div>
             <h1 class="page-heading">Data karyawan</h1>
-        </div>
+        </div> --}}
         <a href="{{ route('karyawan.create') }}" class="btn btn-primary fw-bold">Tambah data akun</a>
     </div>
 

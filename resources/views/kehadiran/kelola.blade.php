@@ -2,18 +2,18 @@
 @extends('layouts.layout')
 
 @section('title', 'Kelola Kehadiran')
-
+@section('menu','Keleola Kehadiran')
 @section('content')
 
 <div class="container-fluid py-4">
 
     {{-- Judul halaman --}}
-    <div class="mb-4">
+    {{-- <div class="mb-4">
         <h3 class="fw-bold">Kelola Kehadiran</h3>
         <p class="text-muted">
             Pantau dan kelola data kehadiran seluruh karyawan.
         </p>
-    </div>
+    </div> --}}
 
     {{-- Notifikasi --}}
     @if(session('success'))

@@ -11,10 +11,10 @@
 @section('content')
 <div class="page-section">
     <div class="page-header">
-        <div>
+        {{-- <div>
             <h1 class="page-heading">Program kerja</h1>
             <p class="page-description">{{ auth()->user()->is_atasan ? 'Daftar program kerja yang dikelola tim.' : 'Program kerja yang menjadi tanggung jawab atau tugas Anda.' }}</p>
-        </div>
+        </div> --}}
         @if(auth()->user()->is_atasan)
             <a href="{{ route('program_kerja.tambah') }}" class="btn btn-primary fw-bold">Tambah program kerja</a>
         @endif

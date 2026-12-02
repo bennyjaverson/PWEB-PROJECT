@@ -171,10 +171,10 @@ body {
 }
 
 .btn-secondary {
-    --bs-btn-color: #4d403b;
+    /* --bs-btn-color: #4d403b; */
     --bs-btn-bg: #eee6e1;
     --bs-btn-border-color: #d7c8bf;
-    --bs-btn-hover-color: #302724;
+    /* --bs-btn-hover-color: #302724; */
     --bs-btn-hover-bg: #e1d5ce;
     --bs-btn-hover-border-color: #c5b4aa;
     --bs-btn-active-color: #302724;

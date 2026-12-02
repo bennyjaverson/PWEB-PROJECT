@@ -10,10 +10,10 @@
 @section('content')
 <div class="page-section">
     <div class="page-header">
-        <div>
+        {{-- <div>
             <h1 class="page-heading">Laporan dan rekapitulasi</h1>
             <p class="page-description">Riwayat pelaporan program kerja. Persentase menunjukkan progres program saat ini.</p>
-        </div>
+        </div> --}}
         @if(auth()->user()->karyawans)
             <a href="{{ route('laporan.tambah') }}" class="btn btn-primary fw-bold">Tambah progres</a>
         @endif
